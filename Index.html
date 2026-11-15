@@ -237,7 +237,7 @@ const CAPS = [
 const LETTERS = [
   ['', 'Kini, engkau masih jadi hamparan langit luas yang sulit dijangkau, lagi menyilaukan(2019).'],
   ['', 'Yuan: 5 Miliar tahun cahaya yang kini sejengkal napas.'],
-  ['', 'Sekarangencarimu bukanlah hal yang sulit, sebab aku adalah rumahmu.']
+  ['', 'Sekarang mencarimu bukanlah hal yang sulit, sebab aku adalah rumahmu.']
 ];
 
 const REASONS = [
@@ -254,10 +254,10 @@ const DREAMS = [
   ['Menulis buku resep bersama', 0, 'images/impian3.jpg']
 ];
 
-// Format Lagu: ['Judul Lagu', 'Artis', 'Deskripsi', 'images/nama_file.jpg']
+// Format Lagu: ['Judul Lagu', 'Artis', 'Deskripsi', 'images/nama_file.jpg', 'Link Spotify/YouTube']
 const SONGS = [
-  ['Judul Lagu', 'Artis', 'Lagu yang diputar waktu kita pertama kali berdansa.', 'images/lagu1.jpg'],
-  ['Judul Lagu Kedua', 'Artis', 'Lagu perjalanan kita di mobil.', 'images/lagu2.jpg']
+  ['你的眼神 (Type Beat版)', '', 'Lagu yang diputar waktu kita pertama kali berdansa.', 'images/cover1.jpg', 'https://www.youtube.com/watch?v=UBsqcePKPPc'],
+  ['我是真的爱上你', '周杰伦', 'Lagu perjalanan kita di mobil.', 'images/cover2.jpg', 'https://youtu.be/OO2JRTg8uVw?si=KQUMDx-lpb_LqIOS']
 ];
 
 const SECRET = 'Aku mencintaimu. Hari ini, besok, dan seterusnya. ♥';
@@ -330,8 +330,19 @@ h('#drs', DREAMS.map((d) => `<div class="dr reveal"><span class="tape"></span>${
 // kutipan
 slider(QUOTES.length, (i) => { const q = $('#qt'); q.style.opacity = 0; setTimeout(() => { q.textContent = '“' + QUOTES[(i + 1) % QUOTES.length] + '”'; q.style.opacity = 1; }, 300); }, '#qd', '#quo', 5000);
 
-// lagu
-h('#sgs', SONGS.map((s) => `<div class="sg reveal"><span class="tape"></span>${ph('Cover', s[3])}<div><h3>${s[0]}</h3><small>${s[1]}</small><p>${s[2]}</p></div><button aria-label="Putar">▶</button></div>`).join(''));
+// lagu (terhubung ke link Spotify/YouTube)
+h('#sgs', SONGS.map((s) => `
+  <div class="sg reveal">
+    <span class="tape"></span>
+    ${ph('Cover', s[3])}
+    <div>
+      <h3>${s[0]}</h3>
+      <small>${s[1]}</small>
+      <p>${s[2]}</p>
+    </div>
+    <a href="${s[4]}" target="_blank" aria-label="Putar" style="margin-left:auto;flex:none;width:48px;height:48px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:18px;">▶</a>
+  </div>
+`).join(''));
 
 // balasan: tersimpan di browser ini saja
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 3500); };
