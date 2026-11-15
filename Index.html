@@ -254,11 +254,14 @@ const STORY = [
 
 // Format Galeri: ['Caption foto', 'images/nama_file.jpg']
 const CAPS = [
-  ['after work', 'images/after-work.png'],
+  ['My Gao', 'images/after-work.png'],
   ['Kopi pagi', 'images/with-you.jpeg'],
   ['PAP', 'images/miss-you.jpg'],
   ['Sisimu paling natural', 'images/ordinary_day.jpg'],
-  ['my_heaven', 'images/my_heaven.jpg']
+  ['my_heaven', 'images/my_heaven.jpg'],
+  ['REI', 'images/pap1.jpg'],
+  ['REI', 'images/beijing.jpg'],
+
 ];
 
 const LETTERS = [
@@ -287,7 +290,7 @@ const SONGS = [
   ['我是真的爱上你', '周杰伦', 'Lagu perjalanan kita di mobil.', 'images/cover2.jpg', 'https://youtu.be/OO2JRTg8uVw?si=KQUMDx-lpb_LqIOS']
 ];
 
-const SECRET = 'Aku mencintaimu. Hari ini, besok, dan seterusnya. ♥';
+const SECRET = 'Izinkan aku jadi suamimu. Hari ini, besok, dan seterusnya. ♥';
 // =============================
 
 const $ = (s) => document.querySelector(s);
@@ -414,13 +417,12 @@ try { $('#rt').value = localStorage.getItem('rt') || ''; $('#rm').value = localS
 $('#rf').onsubmit = (e) => { e.preventDefault(); try { localStorage.setItem('rt', $('#rt').value); localStorage.setItem('rm', $('#rm').value); } catch (x) {} toast('Suratmu tersimpan di sini ♥'); };
 $('#egg').onclick = () => toast(SECRET);
 
-// ===== NAMA-NAMA KECIL =====
-// Format: ['Nama', 'Tahun (boleh kosong)', 'Cerita di balik nama', 'images/foto.jpg (boleh kosong)']
-// Tulis berurutan dari nama yang paling lama. Menambah nama = menambah satu baris.
+// ===== NAMA-NAMA KECIL (INTERAKTIF) =====
 const PETNAMES = [
   ['My Gao', '', 'Terinspirasi dari karakter film yang kamu mainkan tahun 2018 lalu, Gao Tinting.', ''],
   ['Young Queen', '', 'Menggambar citramu yang tampak keren, berjarak, dan sedikit misterius.', ''],
-  ['Lingyan Lovely (Lyvy)', '', 'Ceritakan kapan dan kenapa nama ini lahir.', '']
+  ['Lingyan Lovely (Lyvy)', '', 'Menggambarkan sisimu yang lembut dan penuh kasih.', ''],
+  ['My Hardest Choice', '', 'Menggambarkan pilihan terberat sekaligus terindah dalam hidupku.', '']
 ];
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -432,11 +434,15 @@ h('#tags', PETNAMES.map((p, k) =>
 
 const showName = (k) => {
   const p = PETNAMES[k];
-  $('#lt').innerHTML =
-    (p[3] ? `<div class="ph" style="height:180px;margin-bottom:14px"><img src="${esc(p[3])}" alt="" onerror="this.parentElement.remove()"></div>` : '') +
-    `<div style="font:700 44px/1.1 'Playfair Display',serif;color:#8C3B4A">${esc(p[0])}</div>` +
-    (p[1] ? `<div style="font-size:20px;color:#8A7466">sejak ${esc(p[1])}</div>` : '') +
-    `<p style="margin:14px 0 0">${esc(p[2])}</p>`;
+  $('#lt').innerHTML = `
+    <div style="text-align: center;">
+      <span style="font-size: 32px;">💌</span>
+      ${p[3] ? `<div class="ph" style="height:180px;margin:14px 0;border-radius:12px"><img src="${esc(p[3])}" alt="" onerror="this.parentElement.remove()"></div>` : ''}
+      <div style="font:700 42px/1.1 'Playfair Display',serif;color:#8C3B4A;margin-top:10px;">${esc(p[0])}</div>
+      ${p[1] ? `<div style="font:700 18px Caveat,cursive;color:#8A7466;margin-top:4px">Mulai disematkan sejak ${esc(p[1])}</div>` : ''}
+      <p style="margin:20px 0 0;font:600 20px/1.5 Nunito,sans-serif;color:#4A3A3A">“${esc(p[2])}”</p>
+    </div>
+  `;
   $('#md').classList.add('on');
 };
 document.querySelectorAll('.tag[data-k]').forEach((b) => (b.onclick = () => showName(b.dataset.k)));
