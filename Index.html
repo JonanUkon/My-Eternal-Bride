@@ -262,7 +262,6 @@ const CAPS = [
   ['REI', 'images/pap1.jpg'],
   ['Daily', 'images/work_out.jpg'],
   ['REI', 'images/beijing.jpg'],
-
 ];
 
 const LETTERS = [
@@ -363,13 +362,20 @@ $('#hero-btn').onclick = (e) => {
   }
 };
 
-// penghitung hari bersama
+// penghitung waktu bersama (tanpa tahun & bulan, langsung total hari, jam, menit)
 function tick() {
   const s = new Date(START), n = new Date();
-  let y = n.getFullYear() - s.getFullYear(), m = n.getMonth() - s.getMonth(), d = n.getDate() - s.getDate();
-  if (d < 0) { m--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-  if (m < 0) { y--; m += 12; }
-  h('#cnt', [[y, 'Tahun'], [m, 'Bulan'], [d, 'Hari'], [n.getHours(), 'Jam'], [n.getMinutes(), 'Menit']].map((a) => `<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join(''));
+  const diffMs = n - s;
+  const totalDays = Math.floor(diffMs / 864e5);
+  const hours = n.getHours();
+  const minutes = n.getMinutes();
+  
+  h('#cnt', [
+    [totalDays, 'Hari'], 
+    [hours, 'Jam'], 
+    [minutes, 'Menit']
+  ].map((a) => `<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join(''));
+  
   const left = Math.ceil((new Date(CAPSULE) - n) / 864e5);
   $('#capd').textContent = left > 0 ? left + ' hari' : 'sekarang';
 }
