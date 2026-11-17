@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Panel - For My Eternal Bride</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#2A1F22;--card:#3A2B30;--wine:#EBAAB5;--gold:#D9B77C;--ink:#F1E6E1;--muted:#C3AAA0;--sh:0 6px 16px rgba(0,0,0,.45)}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Nunito,sans-serif;padding:30px 5vw}
+h1,h2{color:var(--wine);font-family:serif}
+.card{background:var(--card);padding:24px;border-radius:12px;box-shadow:var(--sh);margin-bottom:20px;border:1px solid color-mix(in srgb,var(--gold) 40%,transparent)}
+label{display:block;margin-bottom:6px;font-weight:600;color:var(--muted)}
+input,textarea{width:100%;padding:10px;margin-bottom:16px;border:1px solid var(--gold);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+button{background:var(--wine);color:#2A1F22;border:0;border-radius:20px;padding:10px 20px;font-weight:700;cursor:pointer}
+button:hover{opacity:0.9}
+.login-box{max-width:400px;margin:80px auto;text-align:center}
+#admin-content{display:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--wine);color:#2A1F22;padding:10px 20px;border-radius:20px;font-weight:bold;display:none;z-index:99}
+</style>
+</head>
+<body>
+
+  <!-- KONTROL LOGIN / TOKEN -->
+  <div id="login-screen" class="login-box card">
+    <h2>Login Admin GitHub</h2>
+    <p style="font-size:14px;color:var(--muted)">Masukkan GitHub Personal Access Token (PAT) kamu untuk mengakses panel.</p>
+    <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx">
+    <button onclick="verifyToken()">Masuk Admin</button>
+  </div>
+
+  <!-- HALAMAN UTAMA ADMIN -->
+  <div id="admin-content">
+    <h1>Panel Kontrol Website</h1>
+    <p>Ubah data di bawah ini, lalu klik simpan untuk memperbarui file <code>data.json</code> di GitHub.</p>
+    
+    <div class="card">
+      <h2>Pengaturan Utama</h2>
+      <label>Nama Pasangan (NAME):</label>
+      <input type="text" id="inp-name">
+      
+      <label>Tanggal Pernikahan/Jadian (START):</label>
+      <input type="date" id="inp-start">
+      
+      <label>Tanggal Target Kapsul Waktu (CAPSULE):</label>
+      <input type="date" id="inp-capsule">
+    </div>
+
+    <div class="card">
+      <h2>Data JSON Mentah (Advanced)</h2>
+      <p style="font-size:13px;color:var(--muted)">Kamu juga bisa menyunting struktur JSON lengkap di bawah ini secara langsung sebelum disimpan:</p>
+      <textarea id="json-raw" rows="15" style="font-family:monospace;font-size:13px;"></textarea>
+      <button onclick="saveToGitHub()">Simpan Perubahan ke GitHub</button>
+    </div>
+  </div>
+
+  <div id="toast">Berhasil disimpan!</div>
+
+<script>
+// KONFIGURASI REPOSITORY GITHUB KAMU
+const GH_OWNER = 'USERNAME_GITHUB_KAMU'; // Ganti dengan username GitHub kamu
+const GH_REPO = 'NAMA_REPOSITORY_KAMU';   // Ganti dengan nama repository web kamu
+const GH_PATH = 'data.json';
+
+let fileSha = ''; // Dibutuhkan oleh GitHub API saat melakukan update file
+let globalJsonData = null;
+
+async function verifyToken() {
+  const token = document.getElementById('gh-token').value.trim();
+  if (!token) return alert('Masukkan token terlebih dahulu!');
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`, {
+      headers: { 'Authorization': `token ${token}` }
+    });
+    
+    if (!res.ok) throw new Error('Token salah atau repository tidak ditemukan.');
+    
+    const data = await res.json();
+    fileSha = data.sha;
+    
+    // Decode isi file base64 dari GitHub ke teks JSON biasa
+    const content = JSON.parse(atob(data.content));
+    globalJsonData = content;
+
+    // Masukkan ke form tampilan admin
+    document.getElementById('inp-name').value = content.name || '';
+    document.getElementById('inp-start').value = content.startDate || '';
+    document.getElementById('inp-capsule').value = content.capsuleDate || '';
+    document.getElementById('json-raw').value = JSON.stringify(content, null, 2);
+
+    // Tampilkan panel admin, sembunyikan login
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-content').style.display = 'block';
+    
+    // Simpan token sementara di sessionStorage browser sesi ini
+    sessionStorage.setItem('gh_token', token);
+  } catch (err) {
+    alert('Gagal autentikasi: ' + err.message);
+  }
+}
+
+async function saveToGitHub() {
+  const token = sessionStorage.getItem('gh_token');
+  if (!token) return alert('Sesi habis, silakan login ulang.');
+
+  let newJsonContent;
+  try {
+    // Ambil data dari textarea JSON mentah
+    newJsonContent = JSON.parse(document.getElementById('json-raw').value);
+  } catch (e) {
+    return alert('Format JSON tidak valid! Periksa kembali tanda kurung atau kutip.');
+  }
+
+  // Encode ulang teks JSON ke bentuk Base64 untuk dikirim via GitHub API
+  const updatedBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(newJsonContent, null, 2))));
+
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}`, {
+      method: 'PUT',
+      headers: {
+        'Authorization': `token ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: 'Update data via Admin Panel web',
+        content: updatedBase64,
+        sha: fileSha
+      })
+    });
+
+    if (!res.ok) throw new Error('Gagal mengunggah perubahan ke GitHub.');
+
+    const resData = await res.json();
+    fileSha = resData.content.sha; // Perbarui SHA untuk commit berikutnya
+
+    showToast('Berhasil disimpan & di-update ke GitHub! 🎉');
+  } catch (err) {
+    alert('Terjadi kesalahan saat menyimpan: ' + err.message);
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 3000);
+}
+</script>
+
+</body>
+</html>
