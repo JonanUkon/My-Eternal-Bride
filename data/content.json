@@ -1,0 +1,138 @@
+{
+  "settings": {
+    "name": "Yuan",
+    "start": "2021-08-09",
+    "capsule": "2027-02-14",
+    "secret": "Izinkan aku jadi suamimu. Hari ini, besok, dan seterusnya. ♥"
+  },
+  "heroPhotos": [
+    "images/hero1.jpg",
+    "images/hero2.jpg",
+    "images/hero3.jpg",
+    "images/hero4.jpg"
+  ],
+  "quotes": [
+    "Sejauh apa pun aku pergi, tempatku pulang adalah di mana ragamu berada.",
+    "Cukup satu rumah, asal ada kamu di dalamnya.",
+    "Kamu alasan aku pulang lebih cepat.",
+    "Terima kasih sudah memilih aku, setiap hari."
+  ],
+  "story": [
+    {
+      "date": "12 Mei 2019",
+      "title": "Pertama kali bertemu",
+      "text": "Sentuhan fisik dan perkataanku masih terbatas hiearki dan jabatan.",
+      "photo": "images/story1.jpg"
+    },
+    {
+      "date": "03 Des 2020",
+      "title": "Hari ketika kamu bilang:",
+      "text": "Kau sudah merawat tubuhku sekarang izinkan aku merawatmu.",
+      "photo": "images/story2.jpg"
+    },
+    {
+      "date": "9 Agustus 2021",
+      "title": "hari pernikahan kita",
+      "text": "Hari pertama aku mulai menemukan kelembutan dalam jiwa putri mantan atasanku.",
+      "photo": "images/story3.jpg"
+    },
+    {
+      "date": "Hari ini",
+      "title": "Cerita kita berlanjut",
+      "text": "Dan masih banyak yang ingin kita tulis bersama.",
+      "photo": "images/story4.jpg"
+    }
+  ],
+  "petNames": [
+    {
+      "name": "My Gao",
+      "since": "",
+      "meaning": "Terinspirasi dari karakter film yang kamu mainkan tahun 2018 lalu, Gao Tinting.",
+      "photo": ""
+    },
+    {
+      "name": "Young Queen",
+      "since": "",
+      "meaning": "Menggambar citramu yang tampak keren, berjarak, dan sedikit misterius.",
+      "photo": ""
+    },
+    {
+      "name": "Lingyan Lovely (Lyvy)",
+      "since": "",
+      "meaning": "Menggambarkan sisimu yang lembut dan penuh kasih.",
+      "photo": ""
+    },
+    {
+      "name": "My Hardest Choice",
+      "since": "",
+      "meaning": "Menggambarkan pilihan terberat sekaligus terindah dalam hidupku.",
+      "photo": ""
+    }
+  ],
+  "gallery": [
+    { "caption": "My Gao", "photo": "images/after-work.png" },
+    { "caption": "Kopi pagi", "photo": "images/with-you.jpeg" },
+    { "caption": "PAP", "photo": "images/miss-you.jpg" },
+    { "caption": "Sisimu paling natural", "photo": "images/ordinary_day.jpg" },
+    { "caption": "my_heaven", "photo": "images/my_heaven.jpg" },
+    { "caption": "REI", "photo": "images/pap1.jpg" },
+    { "caption": "Daily", "photo": "images/work_out.jpg" },
+    { "caption": "REI", "photo": "images/beijing.jpg" }
+  ],
+  "letters": [
+    {
+      "title": "",
+      "text": "Kini, engkau masih jadi hamparan langit luas yang sulit dijangkau, lagi menyilaukan(2019)."
+    },
+    {
+      "title": "",
+      "text": "Yuan: 5 Miliar tahun cahaya yang kini sejengkal napas."
+    },
+    {
+      "title": "",
+      "text": "Sekarang mencarimu bukanlah hal yang sulit, sebab aku adalah rumahmu."
+    }
+  ],
+  "reasons": [
+    "Kamu mau menemaniku bahkan ketika aku belum jadi apa-apa.",
+    "Caramu menerima kesederhanaanku.",
+    "Aku tidak pernah melihat atau mendengar nada dan mata penghakkiman saat aku menunjukkan sisi lemahku di hadapanmu.",
+    "Kamu mau tumbuh bersamaku, dengan sabar."
+  ],
+  "dreams": [
+    {
+      "title": "Liburan ke Jepang",
+      "done": true,
+      "photo": "images/impian1.jpg",
+      "note": "Satu kalimat tentang mengapa ini penting untuk kita."
+    },
+    {
+      "title": "Rumah paruh waktu di Chengdu",
+      "done": false,
+      "photo": "images/impian2.jpg",
+      "note": "Satu kalimat tentang mengapa ini penting untuk kita."
+    },
+    {
+      "title": "Menulis buku resep bersama",
+      "done": false,
+      "photo": "images/impian3.jpg",
+      "note": "Satu kalimat tentang mengapa ini penting untuk kita."
+    }
+  ],
+  "songs": [
+    {
+      "title": "你的眼神 (Type Beat版)",
+      "artist": "",
+      "description": "Lagu yang diputar waktu kita pertama kali berdansa.",
+      "cover": "images/cover1.jpg",
+      "url": "https://www.youtube.com/watch?v=UBsqcePKPPc"
+    },
+    {
+      "title": "我是真的爱上你",
+      "artist": "周杰伦",
+      "description": "Lagu perjalanan kita di mobil.",
+      "cover": "images/cover2.jpg",
+      "url": "https://youtu.be/OO2JRTg8uVw?si=KQUMDx-lpb_LqIOS"
+    }
+  ]
+}
