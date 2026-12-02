@@ -4,10 +4,26 @@
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => document.querySelectorAll(s);
-const render = (sel, html) => { $(sel).innerHTML = html; };
+const render = (sel, html) => {
+  const el = $(sel);
+  if (el) el.innerHTML = html;
+};
+
+// ---------- Konfigurasi Supabase (gunakan key anon public, bukan service_role) ----------
+const SUPABASE_URL = 'https://oliwjarqeqpxgxtlvtmn.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9saXdqYXJxZXFweGd4dGx2dG1uIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNjY1NjcsImV4cCI6MjExMTc0MjU2N30.1F4D7dVebeBh4aneLXxuytg2Z7E5IwElORSmgMUlw3c'; // pastikan key anon public utuh di antara tanda kutip
+const sb = (window.supabase && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith('TEMPEL_'))
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
 
 // ---------- Keamanan: semua teks dari data di-escape sebelum masuk innerHTML ----------
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}[c]));
 const safeImg = (u) => (u && !/^\s*(javascript|data|vbscript):/i.test(u) ? u : '');
 const safeLink = (u) => (/^https?:\/\//i.test(u || '') ? u : '#');
 
@@ -156,14 +172,73 @@ function init(C) {
       <a class="play" href="${esc(safeLink(s.url))}" target="_blank" rel="noopener noreferrer" aria-label="Putar ${esc(s.title)}">▶</a>
     </div>`).join(''));
 
-  // balasan: tersimpan di browser ini saja
+  // balasan: tersimpan ke Supabase & render banyak riwayat bila ada #reply-list
   const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 3500); };
-  try { $('#rt').value = localStorage.getItem('rt') || ''; $('#rm').value = localStorage.getItem('rm') || ''; } catch (e) { /* penyimpanan tidak tersedia */ }
-  $('#rf').onsubmit = (e) => {
+
+  async function renderReplies() {
+    if (!sb || !$('#reply-list')) return;
+    const { data, error } = await sb
+      .from('replies')
+      .select('title, message, created_at')
+      .order('created_at', { ascending: false })
+      .limit(20);
+    if (error) {
+      console.error('Gagal memuat daftar balasan:', error);
+      return;
+    }
+    const items = (data || []).map((r) => `
+      <div class="cap" style="text-align:left;padding:18px 22px">
+        <b>${esc(r.title || 'Tanpa judul')}</b>
+        <p style="margin:8px 0 0;white-space:pre-line">${esc(r.message)}</p>
+      </div>
+    `).join('');
+    render('#reply-list', items || '<p style="opacity:.7">Belum ada balasan tersimpan.</p>');
+  }
+
+  async function loadLatestReply() {
+    if (sb) {
+      await renderReplies();
+      const { data, error } = await sb
+        .from('replies')
+        .select('title, message')
+        .order('created_at', { ascending: false })
+        .limit(1);
+      if (!error && data && data[0]) {
+        $('#rt').value = data[0].title || '';
+        $('#rm').value = data[0].message || '';
+        return;
+      }
+    }
+    try { $('#rt').value = localStorage.getItem('rt') || ''; $('#rm').value = localStorage.getItem('rm') || ''; } catch (e) { /* penyimpanan tidak tersedia */ }
+  }
+  loadLatestReply();
+
+  $('#rf').onsubmit = async (e) => {
     e.preventDefault();
-    try { localStorage.setItem('rt', $('#rt').value); localStorage.setItem('rm', $('#rm').value); } catch (x) { /* abaikan */ }
-    toast('Suratmu tersimpan di sini ♥');
+    const title = $('#rt').value.trim();
+    const message = $('#rm').value.trim();
+    if (!message) {
+      toast('Isi pesannya dulu ya ♥');
+      return;
+    }
+
+    try { localStorage.setItem('rt', title); localStorage.setItem('rm', message); } catch (x) { /* abaikan */ }
+
+    if (!sb) {
+      toast('Suratmu tersimpan di browser ini ♥');
+      return;
+    }
+
+    const { error } = await sb.from('replies').insert([{ title, message }]);
+    if (error) {
+      console.error('Supabase insert error:', error);
+      toast('Gagal: ' + (error.message || error.code || 'cek console'));
+      return;
+    }
+    toast('Suratmu tersimpan di database ♥');
+    await renderReplies();
   };
+
   $('#egg').onclick = () => toast(S.secret);
 
   // nama-nama kecil

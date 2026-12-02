@@ -70,7 +70,9 @@
   <div class="row">
     <div class="cap reveal"><span class="tape"></span><div style="font-size:42px">🔒</div><b>Terkunci sampai 14 Februari 2027</b><p>Tinggal <b id="capd" style="font-size:22px"></b> lagi. Surat ini baru terbuka di hari jadi kita.</p></div>
     <div class="cap reveal"><span class="tape"></span><b>Tulis balasanmu</b>
-      <form id="rf"><input id="rt" placeholder="Judul pesan"><textarea id="rm" rows="5" placeholder="Tulis apa saja untukku…"></textarea><button class="btn" type="submit">Simpan suratmu</button></form></div>
+      <form id="rf"><input id="rt" placeholder="Judul pesan"><textarea id="rm" rows="5" placeholder="Tulis apa saja untukku…"></textarea><button class="btn" type="submit">Simpan suratmu</button></form>
+      <div id="reply-list" style="margin-top:20px;display:grid;gap:12px"></div>
+    </div>
   </div>
 </section>
 
@@ -84,6 +86,7 @@
 <div class="modal" id="md"><div class="letter"><div id="lt"></div><button class="btn" id="mc">Tutup surat</button></div></div>
 <div id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
